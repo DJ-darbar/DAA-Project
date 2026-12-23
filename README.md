@@ -40,6 +40,8 @@ The system fulfills five parts across two implementation phases:
 
 ```text
 DAA-Project/
+├── cpp/
+│   └── main.cpp                  # Standalone C++17 mirror (writes ASCII bits to compressed_report_cpp.txt)
 ├── models.py
 ├── sorting.py
 ├── knapsack.py
@@ -89,6 +91,14 @@ Launch the interactive Streamlit web app:
 
 ```bash
 streamlit run app.py
+```
+
+## C++ Implementation
+
+A standalone C++17 implementation (`cpp/main.cpp`) mirrors the core manual algorithms—stable Merge Sort, 0/1 Knapsack DP, Moore-Hodgson scheduling with a manual Max-Heap, and Huffman coding with a manual Min-Heap. It compiles cleanly with `-Wall -Wextra`, reads `orders.csv` (producing identical results to the Python pipeline at `W=20`), and writes its plain ASCII bitstring to `compressed_report_cpp.txt` so the Python binary `compressed_report.huff` remains untouched.
+
+```bash
+g++ -std=c++17 -O2 cpp/main.cpp -o daa_cpp && ./daa_cpp
 ```
 
 ## Verified Results & Benchmark Highlights
